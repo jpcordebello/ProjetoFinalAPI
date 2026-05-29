@@ -39,98 +39,103 @@ public class OrdemServico {
     @OneToMany(mappedBy = "ordemServico", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ItemOrdemServico> itens;
 
+    @OneToMany(mappedBy = "ordemServico", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ItemPecaOrdemServico> itensPeca;
 
- 
+    @OneToOne(mappedBy = "ordemServico", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Avaliacao avaliacao;
 
- 
-
-    
- main
     private BigDecimal valorTotal;
 
     public OrdemServico() {
     }
 
     public OrdemServico(Long id, Cliente cliente, Veiculo veiculo, StatusOrdemServico status,
-            List<ItemOrdemServico> itens) {
-
+            List<ItemOrdemServico> itens, List<ItemPecaOrdemServico> itensPeca) {
         this.id = id;
         this.cliente = cliente;
         this.veiculo = veiculo;
         this.status = status;
         this.itens = itens;
+        this.itensPeca = itensPeca;
     }
 
     public Long getId() {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public Cliente getCliente() {
         return cliente;
-    }
-
-    public void setCliente(Cliente cliente) {
-        this.cliente = cliente;
     }
 
     public Veiculo getVeiculo() {
         return veiculo;
     }
 
-    public BigDecimal getValorTotal() {
-
-        BigDecimal soma = BigDecimal.ZERO;
-
-        if (this.itens != null) {
-
-            for (ItemOrdemServico itemOrdemServico : this.itens) {
-                soma = soma.add(itemOrdemServico.getSubtotal());
-            }
-        }
-        if (this.itensPeca != null) {
-            for (ItemPecaOrdemServico itemPecaOrdemServico : this.itensPeca) {
-                soma = soma.add(itemPecaOrdemServico.getSubtotal());
-            }
-        }               
-
-        this.valorTotal = soma;
-
-        return this.valorTotal;
-    }
-
-    public void setValorTotal(BigDecimal valorTotal) {
-        this.valorTotal = valorTotal;
-    }
-
-    public void setVeiculo(Veiculo veiculo) {
-        this.veiculo = veiculo;
-    }
-
     public StatusOrdemServico getStatus() {
         return status;
-    }
-
-    public void setStatus(StatusOrdemServico status) {
-        this.status = status;
     }
 
     public List<ItemOrdemServico> getItens() {
         return itens;
     }
 
+    public List<ItemPecaOrdemServico> getItensPeca() {
+        return itensPeca;
+    }
+
+    public Avaliacao getAvaliacao() {
+        return avaliacao;
+    }
+
+    public BigDecimal getValorTotal() {
+        BigDecimal soma = BigDecimal.ZERO;
+
+        if (this.itens != null) {
+            for (ItemOrdemServico itemOrdemServico : this.itens) {
+                soma = soma.add(itemOrdemServico.getSubtotal());
+            }
+        }
+
+        if (this.itensPeca != null) {
+            for (ItemPecaOrdemServico itemPecaOrdemServico : this.itensPeca) {
+                soma = soma.add(itemPecaOrdemServico.getSubtotal());
+            }
+        }
+
+        this.valorTotal = soma;
+        return this.valorTotal;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public void setVeiculo(Veiculo veiculo) {
+        this.veiculo = veiculo;
+    }
+
+    public void setStatus(StatusOrdemServico status) {
+        this.status = status;
+    }
+
     public void setItens(List<ItemOrdemServico> itens) {
         this.itens = itens;
     }
-    public List<ItemPecaOrdemServico> getItensPeca() {
-    return itensPeca;
-}
 
     public void setItensPeca(List<ItemPecaOrdemServico> itensPeca) {
-    this.itensPeca = itensPeca;
+        this.itensPeca = itensPeca;
+    }
+
+    public void setAvaliacao(Avaliacao avaliacao) {
+        this.avaliacao = avaliacao;
+    }
+
+    public void setValorTotal(BigDecimal valorTotal) {
+        this.valorTotal = valorTotal;
+    }
 }
-}
-```
